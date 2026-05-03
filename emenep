@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Emenep 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="background-hearts"></div>
+    <div class="cursor-trail"></div>
+
+    <!-- Music Toggle -->
+    <div class="music-controls">
+        <button id="musicToggle" class="music-btn" title="Toggle Music">
+            <span class="music-icon">♪</span>
+        </button>
+        <span class="music-status">Music: OFF</span>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="birthdayMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Screen 1: Landing Screen -->
+        <section id="landing" class="screen active">
+            <div class="landing-content">
+                <div class="floating-hearts-bg"></div>
+                <h1 class="landing-message">Hey Emenep, I made something for you…</h1>
+                <button class="btn btn-primary" onclick="nextScreen()">Click me 💌</button>
+            </div>
+        </section>
+
+        <!-- Screen 2: Name Reveal -->
+        <section id="nameReveal" class="screen">
+            <div class="name-reveal-content">
+                <h2 class="birthday-title">
+                    <span class="letter">H</span>
+                    <span class="letter">a</span>
+                    <span class="letter">p</span>
+                    <span class="letter">p</span>
+                    <span class="letter">y</span>
+                    <span class="letter"> </span>
+                    <span class="letter">B</span>
+                    <span class="letter">i</span>
+                    <span class="letter">r</span>
+                    <span class="letter">t</span>
+                    <span class="letter">h</span>
+                    <span class="letter">d</span>
+                    <span class="letter">a</span>
+                    <span class="letter">y</span>
+                    <span class="letter">,</span>
+                    <span class="letter"> </span>
+                    <span class="letter">E</span>
+                    <span class="letter">m</span>
+                    <span class="letter">e</span>
+                    <span class="letter">n</span>
+                    <span class="letter">e</span>
+                    <span class="letter">p</span>
+                    <span class="letter">!</span>
+                    <span class="letter"> </span>
+                    <span class="letter">🎂</span>
+                </h2>
+                <button class="btn btn-primary" onclick="nextScreen()">I have something to tell you…</button>
+            </div>
+        </section>
+
+        <!-- Screen 3: Letter Section -->
+        <section id="letterSection" class="screen">
+            <div class="letter-content">
+                <div class="letter-box">
+                    <div class="letter-header">💌 A Birthday Message 💌</div>
+                    <div id="typewriter" class="typewriter-text">
+                        <!-- Typewriter text will be inserted here -->
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="nextAfterLetter" onclick="nextScreen()" style="display: none; margin-top: 2rem;">Wait… there's more 👀</button>
+            </div>
+        </section>
+
+        <!-- Screen 4: Memory Gallery -->
+        <section id="memoryGallery" class="screen">
+            <div class="gallery-content">
+                <h2 class="gallery-title">Our Special Moments 💫</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="showMemory(0)">
+                        <div class="gallery-image" style="background: linear-gradient(135deg, #ffd6e8 0%, #ffb3d9 100%);">
+                            <span class="image-number">1</span>
+                        </div>
+                        <p class="memory-caption">Your laughter</p>
+                    </div>
+                    <div class="gallery-item" onclick="showMemory(1)">
+                        <div class="gallery-image" style="background: linear-gradient(135deg, #c5d3ff 0%, #b3bfff 100%);">
+                            <span class="image-number">2</span>
+                        </div>
+                        <p class="memory-caption">Your kindness</p>
+                    </div>
+                    <div class="gallery-item" onclick="showMemory(2)">
+                        <div class="gallery-image" style="background: linear-gradient(135deg, #d9e8ff 0%, #c0d9ff 100%);">
+                            <span class="image-number">3</span>
+                        </div>
+                        <p class="memory-caption">Your strength</p>
+                    </div>
+                    <div class="gallery-item" onclick="showMemory(3)">
+                        <div class="gallery-image" style="background: linear-gradient(135deg, #e8d9ff 0%, #d9c5ff 100%);">
+                            <span class="image-number">4</span>
+                        </div>
+                        <p class="memory-caption">Your wisdom</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="nextScreen()">One last surprise…</button>
+            </div>
+
+            <!-- Memory Modal -->
+            <div id="memoryModal" class="modal" onclick="closeMemory()">
+                <div class="modal-content" onclick="event.stopPropagation()">
+                    <span class="close-btn" onclick="closeMemory()">&times;</span>
+                    <div id="modalMemory"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 5: Final Surprise -->
+        <section id="finalSurprise" class="screen">
+            <div class="surprise-content">
+                <div class="gift-box-container" onclick="openGiftBox()">
+                    <div class="gift-box">
+                        <div class="gift-top"></div>
+                        <div class="gift-bottom"></div>
+                        <div class="gift-ribbon"></div>
+                    </div>
+                    <p class="gift-hint">Click the gift! 🎁</p>
+                </div>
+                <div id="surpriseMessage" style="display: none;" class="surprise-message">
+                    <p>Hope you will enjoy your day. God bless you always.</p>
+                    <span class="surprise-emoji">💖</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 6: Ending -->
+        <section id="ending" class="screen">
+            <div class="ending-content">
+                <h1 class="ending-title">Happy Birthday again, my Emenep 💕</h1>
+                <p class="ending-subtitle">Thank you for being you</p>
+                <button class="btn btn-primary" onclick="restart()">Start again 🔁</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
